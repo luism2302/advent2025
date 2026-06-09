@@ -86,3 +86,33 @@ func (r IDRange) InvalidIDsPart1() []int {
 
 	return invalidIDs
 }
+
+func (r IDRange) InvalidIDsPart2() []int {
+	invalidIDs := []int{}
+	for i := r.lowerLimit; i <= r.upperLimit; i++ {
+		id := strconv.Itoa(i)
+		if isInvalid(id) {
+			fmt.Printf("Found invalid ID: %s\n", id)
+			invalidIDs = append(invalidIDs, i)
+		}
+	}
+
+	return invalidIDs
+}
+
+func isInvalid(id string) bool {
+	if len(id) < 2 {
+		return false
+	}
+	mid := len(id) / 2
+	for i := 1; i <= mid; i++ {
+		sequence := id[:i]
+		repeat := len(id) / len(sequence)
+		recreatedID := strings.Repeat(sequence, repeat)
+		if id == recreatedID {
+			return true
+		}
+	}
+
+	return false
+}
